@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0e14;
+  --bg-secondary: #0d1117;
+  --bg-panel: #111827;
+  --bg-card: #1a2233;
+  --neon-cyan: #00e5ff;
+  --neon-green: #00ff88;
+  --neon-blue: #4d9fff;
+  --neon-purple: #a855f7;
+  --border-dim: #1e2a3e;
+  --border-glow: rgba(0, 229, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2a3e;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(26, 34, 51, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-dim);
+}
+
+.glass-bright {
+  background: rgba(26, 34, 51, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+}
+
+/* Neon glow utilities */
+.glow-cyan {
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.4), 0 0 30px rgba(0, 229, 255, 0.15);
+}
+.glow-green {
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.4), 0 0 30px rgba(0, 255, 136, 0.15);
+}
+.glow-blue {
+  box-shadow: 0 0 12px rgba(77, 159, 255, 0.4), 0 0 30px rgba(77, 159, 255, 0.15);
+}
+.glow-purple {
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.4), 0 0 30px rgba(168, 85, 247, 0.15);
+}
+
+/* Text glow */
+.text-glow-cyan { text-shadow: 0 0 12px rgba(0, 229, 255, 0.8); }
+.text-glow-green { text-shadow: 0 0 12px rgba(0, 255, 136, 0.8); }
+
+/* Animated border */
+.border-animated {
+  position: relative;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+              linear-gradient(135deg, var(--neon-cyan), var(--neon-green)) border-box;
+}
+
+/* Stack item animations */
+.stack-item-enter {
+  animation: stackEnter 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.stack-item-exit {
+  animation: stackExit 0.25s ease-in forwards;
+}
+
+@keyframes stackEnter {
+  from { transform: translateY(-20px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes stackExit {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-20px) scale(0.95); opacity: 0; }
+}
+
+/* Queue item */
+.queue-item-enter {
+  animation: queueEnter 0.3s ease-out forwards;
+}
+
+@keyframes queueEnter {
+  from { transform: translateX(-16px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Spinning event loop */
+@keyframes rotateDash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -60; }
+}
+
+.loop-dash {
+  animation: rotateDash 1.5s linear infinite;
+}
+
+/* Active line highlight in editor */
+.active-line {
+  background: rgba(0, 229, 255, 0.08);
+  border-left: 2px solid var(--neon-cyan);
+}
+
+/* Pulse dot */
+.pulse-dot {
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Console cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-start infinite;
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+}
+.tooltip:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a2233;
+  border: 1px solid var(--border-dim);
+  color: #94a3b8;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Slow spin for event loop indicator */
+.animate-spin-slow {
+  animation: spinSlow 3s linear infinite;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Hover background for trace rows */
+.bg-bg-hover {
+  background: rgba(26, 34, 51, 0.5);
+}
+
+/* ================================================================
+   LIGHT MODE THEME — [data-theme="light"]
+   Provides a clean, high-contrast professional appearance
+   suitable for classroom/faculty presentation environments.
+================================================================ */
+
+/* ── Light mode CSS variable overrides ─────────────────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="light"] body {
+  background-color: #f0f4f8;
+  color: #0f172a;
+}
+
+/* Backgrounds */
+[data-theme="light"] .bg-bg-primary    { background-color: #f0f4f8 !important; }
+[data-theme="light"] .bg-bg-secondary  { background-color: #e2e8f0 !important; }
+[data-theme="light"] .bg-bg-card       { background-color: #ffffff !important; }
+[data-theme="light"] .bg-bg-panel      { background-color: #f8fafc !important; }
+
+/* Glass panels */
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08) !important;
+}
+[data-theme="light"] .glass-bright {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(14, 165, 233, 0.25) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+}
+
+/* Borders */
+[data-theme="light"] .border-border-dim  { border-color: #cbd5e1 !important; }
+[data-theme="light"] .border-border-dim\/50  { border-color: rgba(203,213,225,0.5) !important; }
+
+/* ── Text visibility overrides ──────────────────────────────────── */
+/* Boost all light slate grays to near-black for readability */
+[data-theme="light"] .text-slate-100 { color: #0f172a !important; }
+[data-theme="light"] .text-slate-200 { color: #0f172a !important; }
+[data-theme="light"] .text-slate-300 { color: #1e293b !important; }
+[data-theme="light"] .text-slate-400 { color: #334155 !important; }
+[data-theme="light"] .text-slate-500 { color: #475569 !important; }
+[data-theme="light"] .text-slate-600 { color: #334155 !important; }
+[data-theme="light"] .text-slate-700 { color: #1e293b !important; }
+
+/* Neon colors — adapted to readable ink versions */
+[data-theme="light"] .text-neon-cyan   { color: #0369a1 !important; }
+[data-theme="light"] .text-neon-green  { color: #047857 !important; }
+[data-theme="light"] .text-neon-blue   { color: #1d4ed8 !important; }
+[data-theme="light"] .text-neon-purple { color: #6d28d9 !important; }
+[data-theme="light"] .text-neon-orange { color: #c2410c !important; }
+[data-theme="light"] .text-neon-red    { color: #b91c1c !important; }
+
+/* Neon backgrounds — lighter tints that work on white */
+[data-theme="light"] [class*="bg-neon-cyan"]   { background-color: rgba(3, 105, 161, 0.08) !important; }
+[data-theme="light"] [class*="bg-neon-green"]  { background-color: rgba(4, 120, 87, 0.08)  !important; }
+[data-theme="light"] [class*="bg-neon-purple"] { background-color: rgba(109, 40, 217, 0.08) !important; }
+[data-theme="light"] [class*="bg-neon-orange"] { background-color: rgba(194, 65, 12, 0.08)  !important; }
+[data-theme="light"] [class*="bg-neon-blue"]   { background-color: rgba(29, 78, 216, 0.08)  !important; }
+
+/* Neon borders in light mode */
+[data-theme="light"] [class*="border-neon-cyan"]   { border-color: rgba(3, 105, 161, 0.35) !important; }
+[data-theme="light"] [class*="border-neon-green"]  { border-color: rgba(4, 120, 87, 0.35)  !important; }
+[data-theme="light"] [class*="border-neon-purple"] { border-color: rgba(109, 40, 217, 0.35) !important; }
+[data-theme="light"] [class*="border-neon-orange"] { border-color: rgba(194, 65, 12, 0.35)  !important; }
+[data-theme="light"] [class*="border-neon-blue"]   { border-color: rgba(29, 78, 216, 0.35)  !important; }
+
+/* Sidebar */
+[data-theme="light"] aside,
+[data-theme="light"] nav {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Header */
+[data-theme="light"] header {
+  background-color: rgba(240, 244, 248, 0.95) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Input and select */
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Input placeholder */
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Scrollbar in light mode */
+[data-theme="light"] ::-webkit-scrollbar-track { background: #f1f5f9; }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #0369a1; }
+
+/* Report section cards */
+[data-theme="light"] .report-card,
+[data-theme="light"] [class*="rounded-xl"][class*="border"] {
+  background: rgba(255,255,255,0.9);
+}
+
+/* Yellow text (used for RETURNING badge) */
+[data-theme="light"] .text-yellow-400 { color: #92400e !important; }
+
+/* Red text */
+[data-theme="light"] .text-red-400 { color: #991b1b !important; }
+
+/* Glow effects — disabled in light mode (too harsh) */
+[data-theme="light"] .glow-cyan   { box-shadow: 0 2px 8px rgba(3,105,161,0.2) !important; }
+[data-theme="light"] .glow-green  { box-shadow: 0 2px 8px rgba(4,120,87,0.2)  !important; }
+[data-theme="light"] .pulse-dot   { opacity: 0.8; }
+
+/* Font bump for light mode readability */
+[data-theme="light"] .font-mono { letter-spacing: 0.01em; }
+
