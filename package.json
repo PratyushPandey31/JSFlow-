@@ -1,7 +1,7 @@
 {
-  "name": "abyss-ide-js-runtime-simulator",
+  "name": "jsflow",
   "version": "1.0.0",
-  "description": "Unified build setup for AbyssIDE",
+  "description": "Unified build setup for JSFlow",
   "main": "server/index.js",
   "scripts": {
     "install-client": "npm install --prefix client",

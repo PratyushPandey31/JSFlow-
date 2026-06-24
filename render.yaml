@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: abyss-ide-simulator
+    name: jsflow-simulator
     env: node
     plan: free
     buildCommand: npm run build

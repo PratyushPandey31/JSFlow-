@@ -1,7 +1,7 @@
 {
-  "name": "abyss-ide-server",
+  "name": "jsflow-server",
   "version": "1.0.0",
-  "description": "AbyssIDE — JS Runtime Simulator API",
+  "description": "JSFlow — JS Runtime Simulator API",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",

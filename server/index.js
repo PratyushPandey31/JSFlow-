@@ -16,7 +16,7 @@ app.use(express.static(path.join(__dirname, '../client/dist')));
 
 // Health check
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', version: '1.0.0', name: 'AbyssIDE API' });
+  res.json({ status: 'ok', version: '1.0.0', name: 'JSFlow API' });
 });
 
 // Get all example snippets
@@ -53,6 +53,6 @@ app.get('*', (req, res) => {
 
 // ─── Start ─────────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log(`\n🌊 AbyssIDE API running at http://localhost:${PORT}`);
+  console.log(`\n🌊 JSFlow API running at http://localhost:${PORT}`);
   console.log(`   Health: http://localhost:${PORT}/health`);
 });

@@ -1,6 +1,6 @@
 <div align="center">
 
-# AbyssIDE
+# JSFlow
 ### Low-Level JavaScript Runtime Simulator
 
 An interactive, educational web application that visually simulates the internal execution model of JavaScript — including the Call Stack, Heap Memory, Event Loop, Microtask Queue, and Callback Queue — in real time.
@@ -32,7 +32,7 @@ An interactive, educational web application that visually simulates the internal
 
 ## About the Project
 
-AbyssIDE is a browser-based educational simulator designed to make the JavaScript runtime model observable and understandable. JavaScript's single-threaded, event-driven execution model — involving the Call Stack, Heap, Microtask Queue, Callback Queue, and Event Loop — is one of the most misunderstood aspects of the language, particularly for students learning asynchronous programming.
+JSFlow is a browser-based educational simulator designed to make the JavaScript runtime model observable and understandable. JavaScript's single-threaded, event-driven execution model — involving the Call Stack, Heap, Microtask Queue, Callback Queue, and Event Loop — is one of the most misunderstood aspects of the language, particularly for students learning asynchronous programming.
 
 This project addresses that gap by allowing users to write JavaScript code, parse it through a custom lightweight engine, and watch every execution step unfold in real time. At the end of each simulation, a structured Execution Report is generated automatically, covering call stack behavior, heap memory analysis, queue ordering, event loop phases, data structure mappings, and key learning takeaways.
 

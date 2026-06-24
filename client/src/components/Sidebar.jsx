@@ -30,7 +30,7 @@ export default function Sidebar() {
           </div>
           <span className="text-neon-cyan font-bold text-sm text-glow-cyan tracking-wide">Core Engine</span>
         </div>
-        <p className="text-[10px] text-slate-500 pl-9">Pratyush's AbyssIDE v1.0</p>
+        <p className="text-[10px] text-slate-500 pl-9">Pratyush's JSFlow v1.0</p>
       </div>
 
       {/* New Instance button */}

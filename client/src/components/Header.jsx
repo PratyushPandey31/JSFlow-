@@ -21,7 +21,7 @@ export default function Header() {
 
       {/* Brand logo / title */}
       <div className="flex items-center gap-2 pr-4 border-r border-border-dim">
-        <span className="font-bold text-sm text-slate-200 tracking-wide">AbyssIDE</span>
+        <span className="font-bold text-sm text-slate-200 tracking-wide">JSFlow</span>
         <span className="text-[10px] bg-neon-cyan/10 text-neon-cyan px-2 py-0.5 rounded border border-neon-cyan/20 font-medium">by Pratyush</span>
       </div>
 
