@@ -3,7 +3,7 @@
 # 🌊 JSFlow
 ### **Interactive Low-Level JavaScript Runtime Simulator**
 
-🚀 **Live Demo: [https://abyss-ide-simulator.vercel.app](https://abyss-ide-simulator.vercel.app)**
+🚀 **Live Demo: [https://jsflow-pratyush.vercel.app](https://jsflow-pratyush.vercel.app)**
 
 A high-fidelity, educational web application designed to demystify the internal execution model of JavaScript. JSFlow visualizes the Call Stack, Heap Memory, Event Loop, Microtask Queue, and Callback Queue in real-time, helping developers and students master asynchronous JavaScript execution.
 
@@ -11,7 +11,7 @@ A high-fidelity, educational web application designed to demystify the internal 
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?logo=vercel)](https://abyss-ide-simulator.vercel.app)
+[![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?logo=vercel)](https://jsflow-pratyush.vercel.app)
 
 </div>
 
