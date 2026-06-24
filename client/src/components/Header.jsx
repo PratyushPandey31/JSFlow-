@@ -17,7 +17,13 @@ export default function Header() {
   const isLight = theme === 'light';
 
   return (
-    <header className="h-14 flex-shrink-0 flex items-center gap-3 px-5 border-b border-border-dim bg-bg-secondary/80 backdrop-blur-sm relative z-20">
+    <header className="h-14 flex-shrink-0 flex items-center gap-4 px-5 border-b border-border-dim bg-bg-secondary/80 backdrop-blur-sm relative z-20">
+
+      {/* Brand logo / title */}
+      <div className="flex items-center gap-2 pr-4 border-r border-border-dim">
+        <span className="font-bold text-sm text-slate-200 tracking-wide">AbyssIDE</span>
+        <span className="text-[10px] bg-neon-cyan/10 text-neon-cyan px-2 py-0.5 rounded border border-neon-cyan/20 font-medium">by Pratyush</span>
+      </div>
 
       {/* Search bar */}
       <div className="flex items-center gap-2 flex-1 max-w-sm bg-bg-card border border-border-dim rounded-lg px-3 py-2">
