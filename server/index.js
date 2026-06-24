@@ -1,12 +1,16 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(cors());
 app.use(express.json());
+
+// Serve static assets from React client build
+app.use(express.static(path.join(__dirname, '../client/dist')));
 
 // ─── Routes ────────────────────────────────────────────────
 
@@ -40,6 +44,11 @@ app.post('/api/sessions', (req, res) => {
 
 app.get('/api/sessions', (req, res) => {
   res.json({ sessions: sessions.slice(-10) }); // last 10
+});
+
+// Wildcard route to serve the React SPA
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../client/dist/index.html'));
 });
 
 // ─── Start ─────────────────────────────────────────────────
